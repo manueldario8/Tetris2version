@@ -1,4 +1,5 @@
 #include "Board.h"
+#include "Game.h"
 
 void Board::InciarTablero()
 {
@@ -59,7 +60,7 @@ void Board::FijarPiezaAlTablero(Pieza& pieza)
     }
 }
 
-void Board::EliminarLineasCompletas() {
+bool Board::EliminarLineasCompletas() {
     for (int y = ALTO - 1; y >= 0; y--) {
 
         // Chequeo si la fila y está completa
@@ -70,7 +71,6 @@ void Board::EliminarLineasCompletas() {
                 break;
             }
         }
-
         if (lineaCompleta) {
             // Bajo todo lo que está arriba de y, una fila
             for (int fila = y; fila > 0; fila--) {
@@ -84,8 +84,8 @@ void Board::EliminarLineasCompletas() {
                 tablero[x][0] = 0;
             }
 
-            // Vuelvo a chequear la misma fila y porque ahora tiene contenido nuevo
-            y++;
+            y+4;
+            return true;
         }
     }
 }

@@ -22,5 +22,5 @@ public:
 
 	void FijarPiezaAlTablero(Pieza& pieza);
 
-	void EliminarLineasCompletas();
+	bool EliminarLineasCompletas();
 };

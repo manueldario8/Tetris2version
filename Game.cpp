@@ -97,12 +97,21 @@ void Game::EjecutarAccion(Accion accion)
 
 void Game::Caer() {
     if (gravedad.getElapsedTime().asSeconds() >= GRAVEDAD) {
+
+        
+
         if (tablero.PuedeMover(pieza, 0, 1)) {
             pieza.Mover(0, 1);
         }
         else {
             tablero.FijarPiezaAlTablero(pieza);
+            sonido2->play();
             tablero.EliminarLineasCompletas();
+            bool lineaEliminada = tablero.EliminarLineasCompletas();
+            if (lineaEliminada)
+            {
+                //sonido2->play();
+            }
             pieza = GenerarPiezaAleatoria(); 
         }
         gravedad.restart();
