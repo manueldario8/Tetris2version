@@ -9,7 +9,7 @@ enum class Accion
 
 class Input {
 public:
-    static Accion MoverTeclaUnaVez(const sf::Keyboard::Key key) {
+    static Accion PresionarTecla(const sf::Keyboard::Key key) {
         switch (key)
         {
         case sf::Keyboard::Key::A: return Accion::MoverIzquierda;
@@ -25,7 +25,4 @@ public:
         default: return Accion::Ninguna;
             break;
 
-        }
-    }
-
-};
+        }}};

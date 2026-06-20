@@ -1,5 +1,4 @@
 #include "Game.h"
-#include "Colores.h"
 #include <SFML/Graphics.hpp>
 #include "Input.h"
 
@@ -16,68 +15,9 @@ void Game::IniciarJuego()
             }
             if (const auto* kp = event->getIf<sf::Event::KeyPressed>())
             {
-                Accion action = Input::MoverTeclaUnaVez(kp->code);
+                Accion action = Input::PresionarTecla(kp->code);
                 EjecutarAccion(action);
             }
-
-
-        /*
-            if (const auto* kr = event->getIf<Event::KeyReleased>()) {
-            }
-
-                switch (kr->code) {
-                case Keyboard::Key::A: holdA = false; break;
-                case Keyboard::Key::D: holdD = false; break;
-                case Keyboard::Key::W: holdW = false; break;
-                case Keyboard::Key::S: holdS = false; break;
-                default: break;
-                }
-            }
-        }
-
-        float elapsed = movClock.getElapsedTime().asSeconds();
-        float elapsedGravedad = gravedad.getElapsedTime().asSeconds();
-
-        if (elapsedGravedad >= GRAVEDAD) {
-
-            if (tablero.PuedeMover(bloquesT, 0, 1)) {
-                PiezaT.Mover(0, 1);
-                bloquesT = PiezaT.GetBloques();
-            }
-
-            gravedad.restart();
-        }
-
-        if (elapsed >= nextMoveTime) {
-
-            bool moved = false;
-
-            if (holdA && tablero.PuedeMover(, -1, 0)) {
-                PiezaT.Mover(-1, 0);
-                moved = true;
-            }
-
-            if (holdD && tablero.PuedoMover(bloquesT, 1, 0)) {
-                PiezaT.Mover(1, 0);
-                moved = true;
-            }
-
-            if (holdW && tablero.PuedoMover(bloquesT, 0, -1)) {
-                PiezaT.Mover(0, -1);
-                moved = true;
-            }
-
-            if (holdS && tablero.PuedoMover(bloquesT, 0, 1)) {
-                PiezaT.Mover(0, 1);
-                moved = true;
-            }
-
-            if (moved) {
-                bloquesT = PiezaT.GetBloques();
-                movClock.restart();
-                nextMoveTime = MOVE_REPEAT_DELAY;
-            }*/
-
         }
         window.clear();
         DibujarTablero();
