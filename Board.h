@@ -15,8 +15,12 @@ public:
 
 	void InciarTablero();
 	//Asigna un valor al tablero (x,y) 
-	void SetCasilla();
+	void SetCasilla(int x, int y, int valor);
 	//Chequea el valor del tablero en x,y; probablemente le de uso al momento de chequear colisiones o ver si una línea se completó
 	int GetCasilla(int x, int y) const;
 	bool PuedeMover(const Pieza& pieza, int dx, int dy) const;
+
+	void FijarPiezaAlTablero(Pieza& pieza);
+
+	void EliminarLineasCompletas();
 };

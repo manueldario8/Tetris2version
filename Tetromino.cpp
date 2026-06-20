@@ -112,3 +112,4 @@ void Pieza::Rotar(const Board& tablero)
 
     rotacion = (rotacion + 1) % 4;
 }
+

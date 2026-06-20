@@ -27,4 +27,5 @@ public:
 	const Bloque& GetBloques(int indice) const;
 	void Mover(int dx, int dy);
 	void Rotar(const Board& tablero);
+	TipoDePieza GetTipo() const { return tipoPieza; }
 };

@@ -1,6 +1,8 @@
 #include "Game.h"
 #include <SFML/Graphics.hpp>
 #include "Input.h"
+#include <cstdlib>   
+#include <ctime>
 
 using namespace sf;
 
@@ -13,22 +15,25 @@ void Game::IniciarJuego()
             if (event->is<Event::Closed>()) {
                 window.close();
             }
-            /**/if (const auto* kp = event->getIf<sf::Event::KeyPressed>())
-            {
+
+            if (const auto* kp = event->getIf<sf::Event::KeyPressed>()) {
+                //if (kp->code == sf::Keyboard::Key::A) Input::hold.holdA = true;
+                //if (kp->code == sf::Keyboard::Key::D) Input::hold.holdD = true;
+                
                 Accion action = Input::PresionarTecla(kp->code);
                 EjecutarAccion(action);
             }
 
-            if (const auto* kr = event->getIf<sf::Event::KeyReleased>())
-            {
-                Accion action = Input::DejarPresionadaTecla(kr->code);
-                EjecutarAccion(action);
+            if (const auto* kr = event->getIf<sf::Event::KeyReleased>()) {
+                Input::SoltarTecla(kr->code);
             }
-
-            //float tiempoTranscurrido = Input::tiempoMov.getElapsedTime().asSeconds();
 
         }
         window.clear();
+        if (Input::tiempoMov.getElapsedTime().asSeconds() > DELAY_MOVIMIENTO_REPETIDO) {
+            Input::DelayTeclas(pieza, tablero);
+            Input::tiempoMov.restart();
+        }
         Caer();
         DibujarTablero();
         DibujarPieza();
@@ -44,27 +49,22 @@ void Game::DibujarCelda(int x, int y, sf::Color color)
     window.draw(bloquecillo);
 }
 
-void Game::DibujarPieza()
-{
-    for (int i = 0; i < 4; i++)
-    {
-        Bloque b = pieza.GetBloques(i);
-        DibujarCelda(b.x, b.y, sf::Color::Red);
+void Game::DibujarTablero() {
+    for (int x = 0; x < Board::ANCHO; x++) {
+        for (int y = 0; y < Board::ALTO; y++) {
+            sf::Color color = (tablero.GetCasilla(x, y) != 0)
+                ? COLOR_PIEZA_FIJA
+                : COLORFONDO;
+            DibujarCelda(x, y, color);
+        }
     }
-    
 }
 
-void Game::DibujarTablero()
-{
-    for (int x = 0; x < Board::ANCHO; x++)
-    {
-        for (int y = 0; y < Board::ALTO; y++)
-        {
-            if (tablero.GetCasilla(x, y) == 0)
-            {
-                DibujarCelda(x, y, COLORFONDO);
-            }
-        }
+void Game::DibujarPieza() {
+    sf::Color color = ColorDePieza(pieza.GetTipo());
+    for (int i = 0; i < 4; i++) {
+        Bloque b = pieza.GetBloques(i);
+        DibujarCelda(b.x, b.y, color);
     }
 }
 
@@ -96,14 +96,32 @@ void Game::EjecutarAccion(Accion accion)
 }
 
 void Game::Caer() {
-    float tiempoDeCaida = gravedad.getElapsedTime().asSeconds();
-
-    if (tiempoDeCaida >= GRAVEDAD) {
-
+    if (gravedad.getElapsedTime().asSeconds() >= GRAVEDAD) {
         if (tablero.PuedeMover(pieza, 0, 1)) {
             pieza.Mover(0, 1);
         }
-
+        else {
+            tablero.FijarPiezaAlTablero(pieza);
+            tablero.EliminarLineasCompletas();
+            pieza = GenerarPiezaAleatoria(); 
+        }
         gravedad.restart();
     }
 }
+
+Pieza Game::GenerarPiezaAleatoria() {
+    static bool inicializado = false;
+    if (!inicializado) {
+        srand(static_cast<unsigned>(time(nullptr)));
+        inicializado = true;
+    }
+
+    int random = rand() % 7;
+    TipoDePieza tipos[] = {
+        TipoDePieza::I, TipoDePieza::O, TipoDePieza::T,
+        TipoDePieza::L, TipoDePieza::J, TipoDePieza::S,
+        TipoDePieza::Z
+    };
+    return Pieza(tipos[random]);
+}
+
