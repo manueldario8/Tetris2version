@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Tetris2.vcxproj" Id="aae94b79-62a8-4222-8b63-177d5552b511" />
+</Solution>
