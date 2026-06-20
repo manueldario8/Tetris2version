@@ -1,4 +1,5 @@
 #include "Tetromino.h"
+#include "Board.h"
 
 Pieza::Pieza(TipoDePieza tipo)
 {
@@ -77,6 +78,37 @@ void Pieza::Mover(int dx, int dy)
     }
 }
 
-void Pieza::Rotar()
+void Pieza::Rotar(const Board& tablero)
 {
+    Bloque nuevos[4]{};
+
+    Bloque pivote = bloques[1];
+
+    for (int i = 0; i < 4; i++)
+    {
+        int relX = bloques[i].x - pivote.x;
+        int relY = bloques[i].y - pivote.y;
+
+        nuevos[i].x = pivote.x - relY;
+        nuevos[i].y = pivote.y + relX;
+    }
+
+    for (int i = 0; i < 4; i++)
+    {
+        if (nuevos[i].x < 0 || nuevos[i].x >= Board::ANCHO)
+            return;
+
+        if (nuevos[i].y < 0 || nuevos[i].y >= Board::ALTO)
+            return;
+
+        if (tablero.GetCasilla(nuevos[i].x, nuevos[i].y) != 0)
+            return;
+    }
+
+    for (int i = 0; i < 4; i++)
+    {
+        bloques[i] = nuevos[i];
+    }
+
+    rotacion = (rotacion + 1) % 4;
 }

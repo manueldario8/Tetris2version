@@ -8,8 +8,12 @@
 #include <SFML/Graphics/Color.hpp>
 using namespace sf;
 
-const float GRAVEDAD = 0.8f;
 const Color COLORFONDO = { 15,15,30,255 };
+const float GRAVEDAD = 0.8f;
+const float DELAY_MOVIMIENTO_INICIAL = 0.15f;
+const float DELAY_MOVIMIENTO_REPETIDO = 0.05f;
+
+
 
 class Game {
     RenderWindow window;
@@ -17,12 +21,17 @@ class Game {
     Board tablero;
 	Pieza pieza;
     Clock gravedad;
+    float tiempoMov;
+    
+    
 
 public:
-    Game(): 
+    Game() :
         window(VideoMode({ 800, 600 }), "Tetris"),
-        pieza(TipoDePieza::T)
-    {
+        pieza(TipoDePieza::T),
+        tiempoMov(0.f)
+        
+    {   
         tablero.InciarTablero();
         bloquecillo.setSize(sf::Vector2f(28.f, 28.f));
         bloquecillo.setFillColor(sf::Color::White);
@@ -33,4 +42,5 @@ public:
     void DibujarPieza();
     void DibujarTablero();
     void EjecutarAccion(Accion accion);
+    void Caer();
 };

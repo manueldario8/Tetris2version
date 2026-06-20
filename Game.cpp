@@ -13,13 +13,23 @@ void Game::IniciarJuego()
             if (event->is<Event::Closed>()) {
                 window.close();
             }
-            if (const auto* kp = event->getIf<sf::Event::KeyPressed>())
+            /**/if (const auto* kp = event->getIf<sf::Event::KeyPressed>())
             {
                 Accion action = Input::PresionarTecla(kp->code);
                 EjecutarAccion(action);
             }
+
+            if (const auto* kr = event->getIf<sf::Event::KeyReleased>())
+            {
+                Accion action = Input::DejarPresionadaTecla(kr->code);
+                EjecutarAccion(action);
+            }
+
+            //float tiempoTranscurrido = Input::tiempoMov.getElapsedTime().asSeconds();
+
         }
         window.clear();
+        Caer();
         DibujarTablero();
         DibujarPieza();
         window.display();
@@ -77,7 +87,23 @@ void Game::EjecutarAccion(Accion accion)
         if (tablero.PuedeMover(pieza, 0, 1))
             pieza.Mover(0, 1);
         break;
+    case Accion::Rotar:
+        pieza.Rotar(tablero);
+        break;
     default:
         break;
+    }
+}
+
+void Game::Caer() {
+    float tiempoDeCaida = gravedad.getElapsedTime().asSeconds();
+
+    if (tiempoDeCaida >= GRAVEDAD) {
+
+        if (tablero.PuedeMover(pieza, 0, 1)) {
+            pieza.Mover(0, 1);
+        }
+
+        gravedad.restart();
     }
 }

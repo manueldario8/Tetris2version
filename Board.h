@@ -2,6 +2,7 @@
 #include "Tetromino.h"
 
 //Defino static const de las medidas del tablero para no tener confusiones luego, anteriormente pensé que sería lo mismo tenerlas fuera del class pero así sería accesibles, mejor dejarlas dentro del class
+class Pieza;
 
 class Board {
 

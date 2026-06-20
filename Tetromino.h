@@ -1,4 +1,7 @@
 #pragma once
+#include "Board.h"
+
+class Board;
 
 //Defino un tipo de pieza que podría ser mi Pieza
 enum class TipoDePieza {
@@ -23,5 +26,5 @@ public:
 	Pieza(TipoDePieza tipo);
 	const Bloque& GetBloques(int indice) const;
 	void Mover(int dx, int dy);
-	void Rotar();
+	void Rotar(const Board& tablero);
 };
